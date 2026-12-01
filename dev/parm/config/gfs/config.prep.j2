@@ -11,10 +11,9 @@ source "${EXPDIR}/config.resources" prep
 export MAKE_PREPBUFR="NO"   # if NO, will copy prepbufr from globaldump
 export cdate10=${PDY}${cyc}
 
-# Relocation and syndata QC
-# TODO Remove this functionality from the workflow
+# Syndata (tcvitals) QC
 export PROCESS_TROPCY='{{PROCESS_TROPCY}}'
-export TROPCYQCRELOSH="${SCRglobal}/exglobal_atmos_tropcy_qc_reloc.sh"
+export TROPCYQCSH="${SCRglobal}/exglobal_atmos_tropcy_qc.sh"
 export COMINsyn=${COMINsyn:-$(compath.py "${envir}/com/gfs/${gfs_ver}")/syndat}
 
 # Allow users to control the generation or use of either operational or
@@ -26,6 +25,10 @@ if [[ "${MAKE_PREPBUFR^^}" != "YES" ]]; then
     # Location of user processed prepbufr, etc files
     export PREPBUFR_DIR="${DMPDIR:-}"  # Replace DMPDIR with the location of processed files
   fi
+fi
+
+if [[ "${PDY}${cyc}" -eq "2026102100" && "${RUN}" -eq "gfs" ]]; then
+    export PREPACQC="NO"
 fi
 
 # Adjust observation error for GFS v16 parallels
