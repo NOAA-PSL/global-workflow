@@ -28,7 +28,7 @@ source "${HOMEglobal_}/ush/detect_machine.sh"
 set +x
 source "${HOMEglobal_}/sorc/ufs_model.fd/tests/module-setup.sh"
 module use "${HOMEglobal_}/sorc/ufs_model.fd/modulefiles"
-module load "ufs_${MACHINE_ID}.intel"
+module load "ufs_${MACHINE_ID}.oneapi"
 set -x
 
 #Set WW3 directory
