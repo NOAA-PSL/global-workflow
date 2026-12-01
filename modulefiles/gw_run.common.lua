@@ -2,6 +2,7 @@ help([[
 Load common modules for all systems
 ]])
 
+local machine_id=(os.getenv("MACHINE_ID") or "None")
 local stack_compiler=(os.getenv("stack_compiler") or "None")
 local stack_compiler_ver=(os.getenv("stack_compiler_ver") or "None")
 local stack_mpi=(os.getenv("stack_mpi") or "None")
@@ -19,10 +20,13 @@ local stack_compiler_module=pathJoin("stack-" .. stack_compiler, stack_compiler_
 local stack_mpi_module=pathJoin("stack-" .. stack_mpi, stack_mpi_ver)
 
 load(stack_compiler_module)
+if machine_id == "gaeac7" then
+   load(pathJoin(stack_mpi, stack_mpi_ver))
+end
 load(stack_mpi_module)
 
 local common_modules = {
-  "stack-python",
+  "python",
   "cmake",
   "jasper",
   "libpng",

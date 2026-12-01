@@ -46,7 +46,7 @@ export FIXcice="${FIXglobal}/cice"
 export FIXmom="${FIXglobal}/mom6"
 export FIXreg2grb2="${FIXglobal}/reg2grb2"
 export FIXgdas="${FIXglobal}/gdas"
-export FIXCO2="/gpfs/f6/ira-da/world-shared/co2dat_4a"
+export FIXCO2="/gpfs/f7/oar-reanalysis/world-shared/role.sfs.reanalysis/co2dat_4a"
 
 ########################################################################
 
@@ -495,7 +495,7 @@ export DO_CA="YES"
 # TODO: Clean this up by allowing DO_METP to be system-specific and/or allow overriding that parameter
 # export DO_METP="{{ DO_METP }}"   # Run METPLUS jobs - set METPLUS settings in config.metp
 case "${machine}" in
-    URSA | GAEAC6 | ORION | HERCULES | DERECHO | AWS-EC2) export DO_METP=NO;;
+    URSA | GAEAC6 | GAEAC7 | ORION | HERCULES | DERECHO | AWS-EC2) export DO_METP=NO;;
     *) export DO_METP="{{ DO_METP }}";;
 esac
 export DO_FIT2OBS="YES"      # Run fit to observations package

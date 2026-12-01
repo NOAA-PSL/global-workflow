@@ -53,6 +53,10 @@ case ${machine} in
               max_tasks_per_node=192
               mem_node_max="384GB"
     ;;
+  "GAEAC7")
+              max_tasks_per_node=384
+              mem_node_max="768GB"
+    ;;
   "ORION")
               max_tasks_per_node=40
               mem_node_max="180GB"

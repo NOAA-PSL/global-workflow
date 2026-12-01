@@ -117,6 +117,7 @@ case "${machine}" in
     "orion") FIX_DIR="/work2/noaa/global/role-global/fix" ;;
     "hercules") FIX_DIR="/work2/noaa/global/role-global/fix" ;;
     "gaeac6") FIX_DIR="/gpfs/f6/drsa-precip3/world-shared/role.glopara/fix" ;;
+    "gaeac7") FIX_DIR="/gpfs/f7/oar-reanalysis/world-shared/role.sfs.reanalysis/fix" ;;
     "aws-ec2") FIX_DIR="/lustre/global/data/fix" ;;
     "derecho") FIX_DIR="/lustre/desc1/p/nral0032/global/data/fix" ;;
     "noaacloud") FIX_DIR="/lustre/fix" ;;

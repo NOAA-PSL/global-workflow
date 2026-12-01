@@ -1,0 +1,42 @@
+# Paths
+DMPDIR: '/gpfs/f7/oar-reanalysis/world-shared/role.sfs.reanalysis/obs'
+IODADIR: '/gpfs/f7/oar-reanalysis/world-shared/role.sfs.reanalysis/dump_ioda'
+BASE_GIT: '/gpfs/f7/oar-reanalysis/world-shared/role.sfs.reanalysis/git'
+BASE_DATA: '/gpfs/f7/oar-reanalysis/world-shared/role.sfs.reanalysis/data'
+BASE_IC: '/gpfs/f7/oar-reanalysis/world-shared/role.sfs.reanalysis/data/ICSDIR'
+AERO_INPUTS_DIR: '/gpfs/f7/oar-reanalysis/world-shared/role.sfs.reanalysis/data/GEFS_ExtData/20250310'
+PACKAGEROOT: '/gpfs/f7/oar-reanalysis/world-shared/role.sfs.reanalysis/nwpara'
+HOMEDIR: '/gpfs/f7/${ACCOUNT}/world-shared/${USER}'
+STMP: '/gpfs/f7/${ACCOUNT}/world-shared/${USER}'
+PTMP: '/gpfs/f7/${ACCOUNT}/world-shared/${USER}'
+NOSCRUB: '${HOMEDIR}'
+COMINsyn: '/gpfs/f7/oar-reanalysis/world-shared/role.sfs.reanalysis/com/syndat'
+HPC_ACCOUNT: 'oar-reanalysis'
+# BQS properties
+SCHEDULER: slurm
+QUEUE: normal
+QUEUE_SERVICE: normal
+QUEUE_DTN: 'hpss'
+PARTITION_BUILD: eslogin_c7
+PARTITION_BATCH: batch
+PARTITION_SERVICE: batch
+PARTITION_DTN: 'dtn'
+CLUSTERS: 'c7'
+CLUSTERS_DTN: 'es'
+CLUSTERS_BUILD: 'es'
+CPUS_PER_NODE: 192
+CONSTRAINT_DTN: 'f7'
+RESERVATION: ''
+PARTITION_CRON: 'cron_c7'
+USE_SCRONTAB: 'YES'
+# HPSS properties
+HPSS_PROJECT: emc-global
+ARCHCOM_TO: 'local'
+#ATARDIR: '/NCEPDEV/${HPSS_PROJECT}/1year/${USER}/${machine}/scratch/${PSLOT}'
+#ATARDIR: 's3://noaa-reanalyses-pds/analyses/scout_runs/3dvar_coupledreanl_scoutrun_v2'
+ATARDIR: '/gpfs/f7/oar-reanalysis/world-shared/Baiding.Liu/gw_archive/psldev/2023'
+CHGRP_RSTPROD: 'NO'
+CHGRP_CMD: 'chgrp oar-reanalysis'
+# Features
+SUPPORTED_RESOLUTIONS: ['C1152', 'C768', 'C384', 'C192', 'C96', 'C48']
+DO_ARCHCOM: 'YES'

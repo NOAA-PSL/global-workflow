@@ -3,7 +3,7 @@ defaults:
 
 base:
   ACCOUNT: {{ 'HPC_ACCOUNT' | getenv }}
-  HPSS_PROJECT: "ira-da"
+  HPSS_PROJECT: "oar-reanalysis"
   DOIAU: "YES"
   DO_JEDIATMVAR: "NO"
   DO_JEDIATMENS: "NO"
@@ -20,8 +20,7 @@ base:
 
 prepoceanobs:
   use_exp_obs: "YES"
-  #dmpdir_exp: /gpfs/f6/ira-da/proj-shared/Jeffrey.S.Whitaker/da/common
-  dmpdir_exp: /gpfs/f6/ira-da/world-shared/Joao.Souza/obs
+  dmpdir_exp: /gpfs/f7/oar-reanalysis/world-shared/role.sfs.reanalysis/obs
 
 marinebmat:
   SOCA_INPUT_FIX_DIR: {{ HOMEglobal }}/fix/gdas/soca/1440x1080x75/soca
