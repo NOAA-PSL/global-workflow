@@ -555,6 +555,13 @@ fi
 cpreq "${GBIAS}" satbias_in
 cpreq "${GBIASPC}" satbias_pc
 cpreq "${GBIASAIR}" aircftbias_in
+# Drop aircraft-bias records whose tail ID contains non-printable bytes
+# (garbage station IDs from historical prepbufr break GSI's list-directed read)
+if LC_ALL=C grep -aq '[^[:print:]]' aircftbias_in; then
+    echo "WARNING: removing aircraft bias records with non-printable tail IDs from ${GBIASAIR}"
+    LC_ALL=C grep -av '[^[:print:]]' aircftbias_in > aircftbias_in.clean || true
+    mv aircftbias_in.clean aircftbias_in
+fi
 
 ##############################################################
 # Required model guess files
