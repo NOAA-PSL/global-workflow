@@ -179,7 +179,8 @@ class MarineBMat(Analysis):
         # SFS10: replace the diagb T/S sigma by the calibrated climatology. data_out has just
         # written staticb/ocn.bkgerr_parametric_stddev.nc (read by the marine analysis) and its COM
         # copy; merge in place (diagb original kept as *.diagb.nc) and refresh the COM copy.
-        if self.task_config.get('MARINE_SIGMA_MERGE', 'NO') == 'YES':
+        # wxflow casts YES/NO from the environment to True/False
+        if str(self.task_config.get('MARINE_SIGMA_MERGE', False)).upper() in ('YES', 'TRUE'):
             self.merge_sigma()
 
     @logit(logger)
