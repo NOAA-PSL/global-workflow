@@ -13,4 +13,11 @@ export ANL_GEOM="{{ SOCA_ANL_GEOM }}"
 
 export TASK_CONFIG_YAML="${PARMglobal}/gdas/marine/marine_bmat_config.yaml.j2"
 
+# SFS10: after diagb, replace the T/S parametric sigma by the calibrated scout-run monthly
+# climatology (ush/python/soca/merge_sigma.py: Desroziers-scaled climatological sigma, tropical band
+# min(clim, diagb), zero below 1800-2200 m). MARINE_SIGMA_CLIM_DIR holds sigma_mMM.nc (12 files,
+# 720x540x75 analysis grid); band_geom.nc must sit in its parent directory.
+export MARINE_SIGMA_MERGE="YES"
+export MARINE_SIGMA_CLIM_DIR="/gpfs/f6/ira-da/world-shared/Joao.Souza/fix/sfs_marine_sigma/v3/sigma_clim"
+
 echo "END: config.marinebmat"

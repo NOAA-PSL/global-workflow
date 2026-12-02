@@ -78,6 +78,16 @@ MOM6_namelists() {
     fi
     rm -f "${DATA}/INPUT/MOM_input"
     atparse < "${template}" >> "${DATA}/INPUT/MOM_input"
+    # SFS10: optional ADJUST_NET_FRESH_WATER_TO_ZERO (not in the UFS templates), placed before MAX_P_SURF
+    if [[ -n "${MOM6_ADJUST_NET_FRESH_WATER_TO_ZERO:-}" ]]; then
+        if grep -q '^ADJUST_NET_FRESH_WATER_TO_ZERO' "${DATA}/INPUT/MOM_input"; then
+            sed -i "s/^ADJUST_NET_FRESH_WATER_TO_ZERO *=.*/ADJUST_NET_FRESH_WATER_TO_ZERO = ${MOM6_ADJUST_NET_FRESH_WATER_TO_ZERO}/" "${DATA}/INPUT/MOM_input"
+        elif grep -q '^MAX_P_SURF' "${DATA}/INPUT/MOM_input"; then
+            sed -i "/^MAX_P_SURF/i ADJUST_NET_FRESH_WATER_TO_ZERO = ${MOM6_ADJUST_NET_FRESH_WATER_TO_ZERO}  ! zero global net FW into the ocean" "${DATA}/INPUT/MOM_input"
+        else
+            echo "ADJUST_NET_FRESH_WATER_TO_ZERO = ${MOM6_ADJUST_NET_FRESH_WATER_TO_ZERO}" >> "${DATA}/INPUT/MOM_input"
+        fi
+    fi
     echo "Rendered MOM_input:"
     cat "${DATA}/INPUT/MOM_input"
 
