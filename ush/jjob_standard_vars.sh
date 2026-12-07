@@ -38,13 +38,13 @@ echo "Begin ${_calling_script} at ${_start_time_human}"
 ##############################################
 # Debug trace format
 ##############################################
-declare -x PS4='+ $(basename ${BASH_SOURCE[0]:-${FUNCNAME[0]:-"Unknown"}})[${LINENO}]'
+declare -x PS4='+ $(basename ${BASH_SOURCE[0]:-${FUNCNAME[0]:-"Unknown"}})[${LINENO}] ${SECONDS}s: '
 
 ##############################################
 # Standard global directory paths
 ##############################################
 export USHglobal="${HOMEglobal}/ush"
-export FIXglobal="${HOMEglobal}/fix"
+export FIXglobal="${FIXglobal:-${HOMEglobal}/fix}"
 export PARMglobal="${HOMEglobal}/parm"
 export SCRIPTSglobal="${HOMEglobal}/scripts"
 
@@ -62,7 +62,9 @@ export envir=${envir:-"prod"}
 export KEEPDATA=${KEEPDATA:-"NO"}
 export SENDECF=${SENDECF:-"NO"}
 export SENDDBN=${SENDDBN:-"NO"}
-export SENDDBN_NTC=${SENDDBN_NTC:-"NO"}
+export DBNLOG=${DBNLOG:-"NO"}
+export NODBNFCHK=${NODBNFCHK:-"NO"}
+export SENDDBN_NTC=${SENDDBN_NTC:-""}
 export DBNROOT=${DBNROOT:-${UTILROOT:-}/fakedbn}
 
 ##############################################

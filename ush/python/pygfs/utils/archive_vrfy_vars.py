@@ -11,7 +11,7 @@ templates themselves.
 
 Architecture
 ------------
-Python provides VARIABLES → YAML templates build FILE SETS
+Python provides VARIABLES -> YAML templates build FILE SETS
 
 Python Code Responsibilities:
   - Compute cycle-specific variables (cycle_HH, cycle_YMDH, cycle_YMD, head)
@@ -19,7 +19,7 @@ Python Code Responsibilities:
   - Extract configuration keys (RUN, DO_* flags, FHMAX*, etc.)
 
 YAML Template Responsibilities (parm/archive/*_arcdir.yaml.j2):
-  - Build file sets with source → destination mappings
+  - Build file sets with source to destination mappings
   - Handle loops (forecast hours, grids, basins)
   - Apply conditionals (DO_* flags, MODE, RUN type)
   - Create mkdir lists for directory creation
@@ -128,7 +128,7 @@ class ArchiveVrfyVars:
                        'ARCDIR', 'MODE', 'DO_JEDIATMENS', 'DO_FIT2OBS', 'DO_JEDIATMVAR',
                        'DO_JEDISNOWDA', 'DO_AERO_ANL', 'DO_PREP_OBS_AERO', 'NET',
                        'FHOUT_GFS', 'FHMAX_HF_GFS', 'FHMAX_FITS', 'FHMAX', 'FHOUT',
-                       'FHMAX_GFS', 'DO_GSISOILDA', 'DO_LAND_IAU']
+                       'FHMAX_GFS', 'DO_GSISOILDA', 'DO_LAND_IAU', 'ARCH_1P00']
 
         # Add FHMIN_GFS only if RUN does not contain 'enkf'
         if 'enkf' not in config_dict.get('RUN', ''):

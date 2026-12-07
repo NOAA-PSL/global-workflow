@@ -69,7 +69,7 @@ class SnowAnalysis(Analysis):
                 else:
                     logger.warning(f"IMS obs file missing: {_ims_file}")
         else:
-            logger.info("Not 00z cycle — Skipping IMS preprocessing.")
+            logger.info("Not 00z cycle - Skipping IMS preprocessing.")
 
         # if 00z, do GHCN preprocessing
         _ghcn_file = os.path.join(self.task_config.COMIN_OBS, f'{self.task_config.OPREFIX}ghcn_snow.csv')
@@ -86,7 +86,7 @@ class SnowAnalysis(Analysis):
                 else:
                     logger.warning(f"GHCN obs file missing: {_ghcn_file}")
         else:
-            logger.info("Not 00z cycle — Skipping GHCN preprocessing.")
+            logger.info("Not 00z cycle - Skipping GHCN preprocessing.")
 
         # Extend task_config with variables repeatedly used across this class
         self.task_config.update(AttrDict(
@@ -372,6 +372,7 @@ class SnowAnalysis(Analysis):
                 'CASE': self.task_config.CASE,
                 'DATA': self.task_config.DATA,
                 'HOMEglobal': self.task_config.HOMEglobal,
+                'FIXorog': self.task_config.FIXorog,
                 'OCNRES': self.task_config.OCNRES,
                 'ens_size': self.task_config.ens_size,
                 'ntiles': self.task_config.ntiles,

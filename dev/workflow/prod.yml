@@ -13,7 +13,7 @@ suites:
             tasks:
               jgfs_atmos_post_manager:
                 triggers:
-                - task: jgfs_atmos_tropcy_qc_reloc
+                - task: jgfs_atmos_tropcy_qc
                   suite: prod00
   prod[00,06]:
     edits:
@@ -39,7 +39,7 @@ suites:
           obsproc:
             dump:
               tasks:
-                jgfs_atmos_tropcy_qc_reloc:
+                jgfs_atmos_tropcy_qc:
                   events:
                   - 'jtwc_bull_email'
             prep:
@@ -118,21 +118,14 @@ suites:
                 jgfs_atmos_gempak:
                   triggers:
                   - task: jgfs_atmos_analysis
-                jgfs_atmos_gempak_meta:
-                  triggers:
-                  - task: jgfs_atmos_analysis
-                jgfs_atmos_gempak_ncdc_upapgif:
-                  triggers:
-                  - task: jgfs_atmos_gempak
-                  - task: jgfs_atmos_gempak
-                jgfs_atmos_npoess_pgrb2_0p5deg:
+                jgfs_atmos_npoess_pgrb2_0p25deg:
                   triggers:
                   - task: jgfs_atmos_post_anl
                     state: active
                   - task: jgfs_atmos_post_anl
                 jgfs_atmos_pgrb2_spec_gempak:
                   triggers:
-                  - task: jgfs_atmos_npoess_pgrb2_0p5deg
+                  - task: jgfs_atmos_npoess_pgrb2_0p25deg
             verf:
               tasks:
                 jgfs_atmos_vminmon:
@@ -196,7 +189,7 @@ suites:
           obsproc:
             dump:
               tasks:
-                jgdas_atmos_tropcy_qc_reloc:
+                jgdas_atmos_tropcy_qc:
             prep:
               tasks:
                 jgdas_atmos_prep_sfc:

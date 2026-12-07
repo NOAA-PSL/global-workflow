@@ -50,7 +50,7 @@ gdas_restarta:
         {% endif %}
 
         # Input BUFR files
-        {% for suffix in ['prepbufr', 'prepbufr.acft_profiles'] %}
+        {% for suffix in ['nsstbufr', 'prepbufr', 'prepbufr.acft_profiles'] %}
         - "{{ COMIN_OBS }}/{{ head }}{{ suffix }}"
         {% endfor %}
         - "{{ COMIN_ATMOS_ANALYSIS }}/{{ head }}radstat.tar"
