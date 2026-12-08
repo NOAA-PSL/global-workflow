@@ -33,6 +33,10 @@ fi
 
 # Determine grids once and save them as a string and an array for processing
 grid_string="0p50"
+if [[ "${RUN}" == "gfs" ]]; then
+    PGBS="NO"
+fi
+
 # Also transform the ${grid_string} into an array for processing
 IFS=':' read -ra grids <<< "${grid_string}"
 

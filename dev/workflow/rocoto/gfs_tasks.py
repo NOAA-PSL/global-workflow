@@ -2353,7 +2353,7 @@ class GFSTasks(Tasks):
         # Split up the tarball_types based on the run and configuration options
         # Define all possible tarball types
         if self.run == 'gfs':
-            tarball_types = ['gfsa']
+            tarball_types = ['gfsa', 'gfsb']
 
             # Add optional tarballs based on configuration
             if self._configs['arch_tars'].get('ARCH_GAUSSIAN', True):
