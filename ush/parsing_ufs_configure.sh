@@ -37,6 +37,8 @@ UFS_configure() {
 
     # vector remapping
     local MAPUV3D=true
+    # 2nd order conservative mapping of ATM->OCN stresses (needs MAPUV3D=true); CMEPS reads only "true"
+    local MAPUV3D_2nd=${MAPUV3D_2nd:-false}
 
     if [[ "${cpl}" = ".true." ]]; then
         local coupling_interval_slow_sec="${CPL_SLOW}"
