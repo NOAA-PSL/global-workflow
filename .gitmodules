@@ -19,12 +19,12 @@
 [submodule "sorc/gsi_enkf.fd"]
   path = sorc/gsi_enkf.fd
 	url = https://github.com/jspsl/GSI.git
-	branch = sfs-reanalysis-newb
+	branch = sfs-reanalysis-newb-beta4
   ignore = dirty
 [submodule "sorc/gdas.cd"]
   path = sorc/gdas.cd
 	url = https://github.com/jspsl/GDASApp.git
-	branch = sfs-reanalysis-newb
+	branch = sfs-reanalysis-newb-beta4
   ignore = dirty
 [submodule "sorc/gsi_utils.fd"]
   path = sorc/gsi_utils.fd
