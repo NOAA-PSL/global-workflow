@@ -1,6 +1,7 @@
 [submodule "sorc/ufs_model.fd"]
   path = sorc/ufs_model.fd
-  url = https://github.com/ufs-community/ufs-weather-model
+  url = https://github.com/jspsl/ufs-weather-model
+  branch = sfs-reanalysis-newb-beta4
   ignore = dirty
 [submodule "sorc/wxflow"]
   path = sorc/wxflow
@@ -18,12 +19,12 @@
 [submodule "sorc/gsi_enkf.fd"]
   path = sorc/gsi_enkf.fd
   url = https://github.com/DingLiuNOAA/GSI.git
-  branch = fix-bias-formatoverflow
+  branch = sfs-reanalysis-beta-v4
   ignore = dirty
 [submodule "sorc/gdas.cd"]
   path = sorc/gdas.cd
   url = https://github.com/NOAA-PSL/GDASApp.git
-  branch = psl-develop
+  branch = sfs-reanalysis-beta-v4
   ignore = dirty
 [submodule "sorc/gsi_utils.fd"]
   path = sorc/gsi_utils.fd

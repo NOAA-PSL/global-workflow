@@ -175,3 +175,25 @@ class MarineBMat(Analysis):
         # save files from COM
         logger.info(f"Saving files to COM")
         FileHandler(self.task_config.data_out).sync()
+
+        # SFS10: replace the diagb T/S sigma by the calibrated climatology. data_out has just
+        # written staticb/ocn.bkgerr_parametric_stddev.nc (read by the marine analysis) and its COM
+        # copy; merge in place (diagb original kept as *.diagb.nc) and refresh the COM copy.
+        # wxflow casts YES/NO from the environment to True/False
+        if str(self.task_config.get('MARINE_SIGMA_MERGE', False)).upper() in ('YES', 'TRUE'):
+            self.merge_sigma()
+
+    @logit(logger)
+    def merge_sigma(self) -> None:
+        """Merge the climatological T/S background-error sigma into the diagb output (SFS10)."""
+        sfile = os.path.join(self.task_config.DATAstaticb, 'ocn.bkgerr_parametric_stddev.nc')
+        sigdir = self.task_config.MARINE_SIGMA_CLIM_DIR
+        exec_cmd = Executable("python")
+        exec_cmd.add_default_arg(os.path.join(self.task_config.HOMEglobal, 'ush', 'python', 'soca', 'merge_sigma.py'))
+        exec_cmd.add_default_arg(sfile)
+        exec_cmd.add_default_arg(sigdir)
+        exec_cmd.add_default_arg(self.task_config.current_cycle.strftime('%Y%m%d%H'))
+        logger.info(f"Merging climatological T/S sigma from {sigdir} into {sfile}")
+        self.run(exec_cmd)
+        FileHandler({'copy': [[sfile, os.path.join(self.task_config.COMOUT_OCEAN_BMATRIX,
+                                                   f"{self.task_config.APREFIX}bkgerr_parametric_stddev.nc")]]}).sync()

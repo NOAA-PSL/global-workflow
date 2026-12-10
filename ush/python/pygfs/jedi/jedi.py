@@ -95,8 +95,19 @@ class Jedi:
             self.jcb_config.algorithm = self.jedi_config.jcb_algo
 
         # Set observations list in JCB config if obs_list_yaml specified
+        # An optional 'fallbacks' section of the obs list names observations that are used only
+        # when none of their 'only_if_missing' observations exist this cycle (see apply_obs_fallbacks)
+        self.obs_fallbacks = []
         if self.jedi_config.obs_list_yaml is not None:
-            self.jcb_config['observations'] = parse_j2yaml(self.jedi_config.obs_list_yaml, task_config)['observations']
+            obs_list_dict = parse_j2yaml(self.jedi_config.obs_list_yaml, task_config)
+            self.jcb_config['observations'] = obs_list_dict['observations']
+            self.obs_fallbacks = obs_list_dict.get('fallbacks') or []
+            for fallback in self.obs_fallbacks:
+                if 'use' not in fallback or not fallback.get('only_if_missing'):
+                    raise WorkflowKeyError(f"Obs list fallback needs 'use' and a non-empty 'only_if_missing': {fallback}")
+                # The fallback must be staged and rendered like any other observation
+                if fallback['use'] not in self.jcb_config['observations']:
+                    self.jcb_config['observations'].append(fallback['use'])
 
         # Include test reference YAML in JCB config if app_test_yaml specified
         if task_config.DO_TEST_MODE and self.jedi_config.app_test_yaml is not None:
@@ -285,9 +296,42 @@ class Jedi:
             observers.clear()
             observers.extend(cleaned_observers)
 
+            # Keep fallback observations only where their primary observations are all missing
+            self.apply_obs_fallbacks(observers)
+
             # Warn if no observers left in list
             if observers == []:
                 logger.warning(f"No observers found in JEDI input config")
+
+    def apply_obs_fallbacks(self, observers: List[Dict[str, Any]]) -> None:
+        """
+        Apply the obs list 'fallbacks' rules to a list of observers whose missing files are already removed.
+
+        For each rule {'use': name, 'only_if_missing': [names]}, the observer 'name' is removed if any
+        observer in 'only_if_missing' is still in the list. Observers are matched by obs space name.
+
+        Parameters
+        ----------
+        observers: list
+            JEDI observers list, modified in place
+
+        Returns
+        -------
+        None
+        """
+        for fallback in self.obs_fallbacks:
+            fallback_name = fallback['use']
+            present = [obs_space['obs space']['name'] for obs_space in observers]
+            primaries = [name for name in fallback['only_if_missing'] if name in present]
+            if fallback_name not in present:
+                logger.warning(f"Obs fallback: {fallback_name} file is missing, it cannot be used")
+            elif primaries:
+                observers[:] = [obs_space for obs_space in observers
+                                if obs_space['obs space']['name'] != fallback_name]
+                logger.info(f"Obs fallback: {fallback_name} not used, found {', '.join(primaries)}")
+            else:
+                logger.warning(f"Obs fallback: using {fallback_name}, none of "
+                               f"{', '.join(fallback['only_if_missing'])} found")
 
     @logit(logger)
     def stage_obsdatain(self, comin) -> None:
