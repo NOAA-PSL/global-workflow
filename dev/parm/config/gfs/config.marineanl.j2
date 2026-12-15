@@ -14,7 +14,7 @@ export NINNER="{{ SOCA_NINNER }}"
 
 export OBS_LIST_YAML="{{ SOCA_OBS_LIST }}"
 # Obs list fallbacks (e.g. ODYSSEA SST only when no other satellite SST file exists): YES/NO
-export MARINE_OBS_FALLBACK="{{ MARINE_OBS_FALLBACK | default('NO') }}"
+export MARINE_OBS_FALLBACK="{{ MARINE_OBS_FALLBACK | default('YES') }}"
 export TASK_CONFIG_YAML="${PARMglobal}/gdas/marine/marine_det_config.yaml.j2"
 
 echo "END: config.marineanl"

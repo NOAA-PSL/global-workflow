@@ -589,6 +589,6 @@ export MOM6_INTERP_ICS="{{ MOM6_INTERP_ICS }}"
 
 # CMEPS: 2nd order conservative mapping of ATM->OCN stresses with cartesian 3d vector mapping
 # (ufs-weather-model#3455 / NOAA-EMC/CMEPS#177; ufs.configure mapuv_consf_2nd). CMEPS accepts only "true"/"false".
-export MAPUV3D_2nd="{{ MAPUV3D_2nd | default('false') }}"
+export MAPUV3D_2nd="{{ MAPUV3D_2nd | default('true') }}"
 
 echo "END: config.base"
