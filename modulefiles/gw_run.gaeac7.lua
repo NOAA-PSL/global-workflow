@@ -10,6 +10,10 @@ if (homegfssdir == "None" and mode() == "load") then
               "Please \"source dev/ush/load_modules.sh\" rather than loading this module directly.\n")
 end
 
+unload("cray-mpich/9.2.0")
+
+prepend_path{"MODULEPATH", "/ncrc/proj/oar-reanalysis/usw/c7/modulefiles"}
+
 load("gw_run.common")
 
 load(pathJoin("perlbrew", (os.getenv("perl_ver") or "None")))
@@ -25,8 +29,8 @@ append_path("MODULEPATH", hsi_mod_path)
 load(pathJoin("hsi", (os.getenv("hsi_ver") or "None")))
 
 -- Point to the wgrib2 executable with ipolates
-setenv("WGRIB2", "/autofs/ncrc-svm1_proj/epic/spack-stack/c7/spack-stack-2.1.1/envs/ue-oneapi-2025.3.1/install/intel-oneapi-compilers/2025.3.1/wgrib2-3.8.0-ybyhmun/bin/wgrib2")
-prepend_path("PATH", "/autofs/ncrc-svm1_proj/epic/spack-stack/c7/spack-stack-2.1.1/envs/ue-oneapi-2025.3.1/install/intel-oneapi-compilers/2025.3.1/wgrib2-3.8.0-ybyhmun/bin")
+setenv("WGRIB2", "/ncrc/proj/epic/spack-stack/c7/spack-stack-2.1.1/envs/ue-oneapi-2025.3.1/install/__spack_path_placeholder__/__spack_path_placeholder__/__spack_path_placeholder__/__spack_path_placeholder__/intel-oneapi-compilers/2025.3.1/wgrib2-3.8.0-55o4gzt/bin/wgrib2")
+prepend_path("PATH", "/ncrc/proj/epic/spack-stack/c7/spack-stack-2.1.1/envs/ue-oneapi-2025.3.1/install/__spack_path_placeholder__/__spack_path_placeholder__/__spack_path_placeholder__/__spack_path_placeholder__/intel-oneapi-compilers/2025.3.1/wgrib2-3.8.0-55o4gzt/bin")
 
 setenv("CRTM_FIX","/gpfs/f7/oar-reanalysis/world-shared/role.sfs.reanalysis/fix/crtm/v2.4.0.2")
 

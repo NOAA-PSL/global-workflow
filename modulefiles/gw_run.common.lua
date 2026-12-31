@@ -20,9 +20,6 @@ local stack_compiler_module=pathJoin("stack-" .. stack_compiler, stack_compiler_
 local stack_mpi_module=pathJoin("stack-" .. stack_mpi, stack_mpi_ver)
 
 load(stack_compiler_module)
-if machine_id == "gaeac7" then
-   load(pathJoin(stack_mpi, stack_mpi_ver))
-end
 load(stack_mpi_module)
 
 local common_modules = {
